@@ -1,0 +1,12 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { @apply bg-cream-100 font-sans text-ink-900 antialiased; }
+:focus-visible { @apply outline-none ring-2 ring-sky-600 ring-offset-2 ring-offset-cream-100; }
+
+@keyframes breathe { 0%,100% { transform: scale(1); opacity: .55 } 50% { transform: scale(1.12); opacity: .25 } }
+.animate-breathe { animation: breathe 4s ease-in-out infinite; }
+@keyframes rise { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+.animate-rise { animation: rise .35s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .animate-breathe, .animate-rise { animation: none; } }
