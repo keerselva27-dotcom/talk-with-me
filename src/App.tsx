@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import AssistantPage from './pages/AssistantPage';
 import ConfirmDialog from './components/ConfirmDialog';
 import MicIndicator from './components/MicIndicator';
 import { useRecorder } from './hooks/useRecorder';
@@ -16,6 +17,7 @@ export default function App() {
   const [speakingLang, setSpeakingLang] = useState('en');
   const [recording, setRecording] = useState<Recording | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [bookingNotice, setBookingNotice] = useState<string | null>(null);
   const [leaveOpen, setLeaveOpen] = useState(false);
   const [leaveTo, setLeaveTo] = useState<Screen>('welcome');
 
@@ -26,7 +28,7 @@ export default function App() {
   });
 
   const micOn = rec.status === 'recording' || rec.status === 'paused';
-  const hasUnsavedAudio = micOn || (screen === 'complete' && !!recording);
+  const hasUnsavedAudio = micOn || ((screen === 'complete' || screen === 'assistant') && !!recording);
 
   // Make the tab itself show that the microphone is on.
   useEffect(() => {
@@ -98,17 +100,46 @@ export default function App() {
       break;
     case 'complete':
       page = recording ? (
-        <CompletePage recording={recording} notice={notice} onDelete={() => discardAndLeave()} onRecordAgain={startSession} onSupport={() => requestLeave('support')} />
+        <CompletePage
+          recording={recording}
+          notice={notice}
+          onDelete={() => discardAndLeave()}
+          onRecordAgain={startSession}
+          onSupport={() => requestLeave('support')}
+          onTalkWithAssistant={() => setScreen('assistant')}
+        />
+      ) : null;
+      break;
+    case 'assistant':
+      page = recording ? (
+        <AssistantPage
+          recording={recording}
+          speakingLang={speakingLang}
+          onBack={() => setScreen('complete')}
+          onDeleteRecording={() => discardAndLeave()}
+        />
       ) : null;
       break;
     case 'languages':
       page = <LanguagePage speakingLang={speakingLang} onChange={setSpeakingLang} onBack={() => setScreen('welcome')} />;
       break;
     case 'support':
-      page = <SupportPage onBack={() => setScreen('welcome')} />;
+      page = (
+        <SupportPage
+          onBack={() => setScreen('welcome')}
+          onBooked={({ proName, slot }) => setBookingNotice(`Your demo session with ${proName} is set for ${slot}.`)}
+        />
+      );
       break;
     default:
-      page = <WelcomePage onStart={onStart} onLanguages={() => setScreen('languages')} onSupport={() => setScreen('support')} />;
+      page = (
+        <WelcomePage
+          onStart={onStart}
+          onLanguages={() => setScreen('languages')}
+          onSupport={() => setScreen('support')}
+          bookingNotice={bookingNotice}
+        />
+      );
   }
 
   return (

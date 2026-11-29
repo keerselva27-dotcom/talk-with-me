@@ -8,7 +8,12 @@ import type { Professional } from '../types';
 
 type Step = { kind: 'list' } | { kind: 'slots'; pro: Professional } | { kind: 'done'; pro: Professional; slot: string };
 
-export default function SupportPage({ onBack }: { onBack: () => void }) {
+interface Props {
+  onBack: () => void;
+  onBooked: (details: { proName: string; slot: string }) => void;
+}
+
+export default function SupportPage({ onBack, onBooked }: Props) {
   const [step, setStep] = useState<Step>({ kind: 'list' });
   const [slot, setSlot] = useState<string | null>(null);
 
@@ -62,7 +67,15 @@ export default function SupportPage({ onBack }: { onBack: () => void }) {
               </button>
             ))}
           </div>
-          <Button className="mt-8" disabled={!slot} onClick={() => slot && setStep({ kind: 'done', pro: step.pro, slot })}>
+          <Button
+            className="mt-8"
+            disabled={!slot}
+            onClick={() => {
+              if (!slot) return;
+              onBooked({ proName: step.pro.name, slot });
+              setStep({ kind: 'done', pro: step.pro, slot });
+            }}
+          >
             Confirm demo booking
           </Button>
         </section>

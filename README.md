@@ -8,14 +8,15 @@ Talk With Me is a voice-first space for young working professionals and students
 
 It is an emotional expression tool. It is **not** therapy, a diagnosis, medical advice or emergency support, and it does not replace a mental health professional.
 
-This is a frontend-only first version. There is no backend, no database, no account system, no AI and no speech recognition.
+This is a frontend-only first version. There is no backend, no database, and no account system. It now includes a local demo AI-conversation UI and best-effort browser-driven translation, but no server-side AI integration.
 
 ## Features
 
-- **Welcome and privacy explainer.** A "Before you begin" screen explains microphone use before the first permission request.
+- **Waveform-first start experience and privacy explainer.** The welcome screen centers "Start Talking" as a waveform-driven call to action, and a "Before you begin" screen explains microphone use before the first permission request.
 - **Real voice recording** with the browser's `getUserMedia`, `MediaRecorder` and Web Audio APIs: start, pause, resume and stop, with an elapsed timer.
 - **Live waveform** drawn from an `AnalyserNode`, plus a "Microphone on" badge whenever the mic is open.
 - **Playback, download and instant delete** of the recording. Audio is kept in memory only and is discarded when the person leaves or refreshes the page.
+- **Optional AI conversation screen** with full-screen chat layout, automatic attachment of the recorded audio, and best-effort mixed-language text translation to English.
 - **Error handling with recovery actions:** permission denied, no microphone, microphone in use, unsupported browser, insecure page, recorder failure, empty recording, playback failure, and leaving mid-recording.
 - **Language preferences** (English, Tamil, Hindi, Telugu, Kannada, Malayalam). The screen distinguishes the app's interface language (English only today) from speech recognition (not implemented for any language).
 - **Professional support** with sample profiles and a mock booking flow. Everything on this screen is demonstration data, labelled as such, and nothing is sent anywhere. It also shows the Tele-MANAS helpline (14416) and 112.
@@ -80,7 +81,7 @@ BASE_URL=http://localhost:3000 python3 e2e/navigation.py
 
 ## Known limitations
 
-- **No speech recognition, transcription or AI.** Audio is recorded and played back as audio only. The language setting only labels the session.
+- **AI chat is demo-level in this version.** Replies are local supportive responses, and mixed-language translation to English is best-effort.
 - **Interface is English only.** The other five languages are listed but not translated.
 - **Professionals and bookings are demonstration data.** No real booking is possible.
 - **Nothing is saved.** Recordings live in browser memory and are lost on refresh. The only way to keep one is the download button.

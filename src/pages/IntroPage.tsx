@@ -8,7 +8,7 @@ interface Props { onContinue: () => void; onBack: () => void }
 export default function IntroPage({ onContinue, onBack }: Props) {
   const points = [
     { icon: <Mic size={20} />, title: 'When the microphone is used', text: 'Only after you tap the button below and say yes to your browser\'s permission prompt. A "Microphone on" badge stays on screen the whole time it is open, including while paused.' },
-    { icon: <Lock size={20} />, title: 'Where your voice goes', text: 'Your audio is held in this tab\'s memory on your device. It is not uploaded, not sent to any AI service and not transcribed. It is not saved to this device either.' },
+    { icon: <Lock size={20} />, title: 'Where your voice goes', text: 'Your audio is held in this tab\'s memory on your device. It is not uploaded by default. If you later choose the optional AI conversation flow, the next screen uses translation and assistant features. It is not saved to this device unless you download it.' },
     { icon: <Trash2 size={20} />, title: 'How to keep or delete it', text: 'You can delete it at any moment. If you close, leave or refresh the page it is gone. Downloading a copy to your own device is the only way to keep it, and only if you choose.' }
   ];
   return (

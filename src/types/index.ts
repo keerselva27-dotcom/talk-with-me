@@ -1,4 +1,4 @@
-export type Screen = 'welcome' | 'intro' | 'session' | 'complete' | 'languages' | 'support';
+export type Screen = 'welcome' | 'intro' | 'session' | 'complete' | 'assistant' | 'languages' | 'support';
 export type RecorderStatus = 'idle' | 'requesting' | 'recording' | 'paused' | 'error';
 
 export interface Recording {

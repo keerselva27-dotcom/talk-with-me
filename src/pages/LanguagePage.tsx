@@ -9,7 +9,7 @@ export default function LanguagePage({ speakingLang, onChange, onBack }: Props) 
   return (
     <PageShell onBack={onBack} title="Language preferences">
       <DemoBadge>
-        Two different things: the language this app is shown in, and the language you speak. Right now the app is shown in English only, and it does not do speech recognition in any language. Your voice is recorded as plain audio, so you can speak in whichever language feels natural.
+        Two different things: the language this app is shown in, and the language you speak. Right now the app is shown in English only. In the AI conversation screen, voice-to-text and translation to English are best-effort browser features and may be imperfect for mixed-language speech.
       </DemoBadge>
 
       <fieldset className="mt-6">
@@ -24,7 +24,7 @@ export default function LanguagePage({ speakingLang, onChange, onBack }: Props) 
                 <span>
                   <span className="block text-lg">{l.name} <span className="text-ink-500">{l.native}</span></span>
                   <span className="mt-1 block text-sm text-ink-500">
-                    App interface: {l.interfaceAvailable ? 'available' : 'not translated yet'}. Speech recognition: not available.
+                    App interface: {l.interfaceAvailable ? 'available' : 'not translated yet'}. AI chat voice input: best-effort support in compatible browsers.
                   </span>
                 </span>
                 {selected && <Check size={22} className="shrink-0 text-lavender-600" aria-label="Selected" />}
@@ -34,7 +34,7 @@ export default function LanguagePage({ speakingLang, onChange, onBack }: Props) 
         </div>
       </fieldset>
       <p className="mt-6 text-sm text-ink-500">
-        Your choice is only used to label your session. It is kept in memory and is forgotten when you close the tab.
+        Your choice labels your recording session and sets the default voice-input language in AI chat. It is kept in memory and is forgotten when you close the tab.
       </p>
     </PageShell>
   );

@@ -1,16 +1,24 @@
-import { useEffect, useMemo, useState, type SyntheticEvent } from 'react';
-import { Download, Trash2, Mic, HeartHandshake } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useState, type SyntheticEvent } from 'react';
+import { Download, Trash2, Mic, HeartHandshake, MessageCircle } from 'lucide-react';
 import Button from '../components/Button';
 import PageShell from '../components/PageShell';
 import SafetyNote from '../components/SafetyNote';
 import { fileExtension, formatTime } from '../utils/format';
 import type { Recording } from '../types';
 
-interface Props { recording: Recording; notice?: string | null; onDelete: () => void; onRecordAgain: () => void; onSupport: () => void }
+interface Props {
+  recording: Recording;
+  notice?: string | null;
+  onDelete: () => void;
+  onRecordAgain: () => void;
+  onSupport: () => void;
+  onTalkWithAssistant: () => void;
+}
 
-export default function CompletePage({ recording, notice, onDelete, onRecordAgain, onSupport }: Props) {
+export default function CompletePage({ recording, notice, onDelete, onRecordAgain, onSupport, onTalkWithAssistant }: Props) {
   const url = useMemo(() => URL.createObjectURL(recording.blob), [recording]);
   const [playbackFailed, setPlaybackFailed] = useState(false);
+  const [downloadError, setDownloadError] = useState<string | null>(null);
   useEffect(() => () => URL.revokeObjectURL(url), [url]);
   const fileName = `talk-with-me-${new Date().toISOString().slice(0, 10)}.${fileExtension(recording.mimeType)}`;
 
@@ -22,6 +30,26 @@ export default function CompletePage({ recording, notice, onDelete, onRecordAgai
       a.ontimeupdate = () => { a.ontimeupdate = null; a.currentTime = 0; };
     }
   };
+
+  const handleDownload = useCallback(() => {
+    setDownloadError(null);
+    if (recording.blob.size === 0) {
+      setDownloadError('This recording is empty, so there is nothing to download.');
+      return;
+    }
+    try {
+      const downloadUrl = URL.createObjectURL(recording.blob);
+      const link = document.createElement('a');
+      link.href = downloadUrl;
+      link.download = fileName;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 0);
+    } catch {
+      setDownloadError('Your browser blocked the download. Try opening this app in a current Chrome, Edge, Firefox, or Safari.');
+    }
+  }, [fileName, recording.blob]);
 
   return (
     <PageShell>
@@ -48,11 +76,16 @@ export default function CompletePage({ recording, notice, onDelete, onRecordAgai
 
         <div className="mt-6 flex flex-col gap-3">
           <Button variant="danger" onClick={onDelete} icon={<Trash2 size={20} />}>Delete recording now</Button>
-          <a href={url} download={fileName}
-             className="inline-flex items-center justify-center gap-2 rounded-full bg-lavender-100 px-6 py-3.5 font-medium transition-colors hover:bg-lavender-200">
-            <Download size={20} /> Download a copy to this device
-          </a>
+          <Button type="button" variant="secondary" onClick={handleDownload} icon={<Download size={20} />}>Download a copy to this device</Button>
+          {downloadError && <p role="alert" className="-mt-1 text-center text-sm text-red-800">{downloadError}</p>}
           <p className="-mt-1 text-center text-xs text-ink-500">Your choice. The file goes only to your own device. We keep no copy.</p>
+          <div className="rounded-2xl bg-sky-100 px-4 py-3 text-center text-sm text-ink-700">
+            <p className="font-medium">Do you wish to have a conversation about this with our AI assistant?</p>
+            <Button className="mt-3" variant="secondary" onClick={onTalkWithAssistant} icon={<MessageCircle size={20} />}>
+              Yes, continue with AI assistant
+            </Button>
+            <p className="mt-2 text-xs text-ink-500">If you continue, this recording is attached to the next screen.</p>
+          </div>
           <Button variant="quiet" onClick={onRecordAgain} icon={<Mic size={20} />}>Delete and record again</Button>
           <Button variant="quiet" onClick={onSupport} icon={<HeartHandshake size={20} />}>Explore professional support</Button>
         </div>
